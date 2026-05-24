@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="top-bar">
+        <h2>Welcome, {{ session['username'] }} 👋</h2>
+
+        <a class="logout-btn" href="/logout">Logout</a>
+    </div>
+
+    <!-- ADD TASK -->
+
+    <div class="task-form">
+
+        <h3>Add New Task</h3>
+
+        <form action="/add_task" method="POST">
+
+            <input type="text" name="title" placeholder="Task Title" required>
+
+            <textarea name="description" placeholder="Task Description"></textarea>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+    </div>
+
+    <!-- TASKS -->
+
+    <div class="task-container">
+
+        {% for task in tasks %}
+
+        <div class="task-box">
+
+            <h4>{{ task[2] }}</h4>
+
+            <p>{{ task[3] }}</p>
+
+            <p>
+                Status:
+                {% if task[4] == 'done' %}
+                    <span class="done">Done ✅</span>
+                {% else %}
+                    <span class="pending">Pending ⏳</span>
+                {% endif %}
+            </p>
+
+            <div class="task-actions">
+                <a href="/update_status/{{ task[0] }}">Toggle</a>
+
+                <a href="/delete_task/{{ task[0] }}">Delete</a>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
